@@ -126,8 +126,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/cache.agilebits.com/dist/1P/op2/pkg/v2.42.0/op_darwin_arm64_v2.42.0.zip",
-      "checksum": "216E86C6DB491C752CCB7819B3B1851CC8456EA015A1F7C8A58DD103EF0A474E",
+      "id": "http/cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_darwin_arm64_v2.43.0.zip",
+      "checksum": "DAA3D58FD20852A40607C1F0F7B4E1CC982C266E0894568D7AC3FDC8E70B9A3E",
       "algorithm": "sha256"
     },
     {
