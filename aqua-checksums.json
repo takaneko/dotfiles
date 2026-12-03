@@ -6,8 +6,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/BurntSushi/ripgrep/15.2.0/ripgrep-15.2.0-aarch64-apple-darwin.tar.gz",
-      "checksum": "3750B2E93F37E0C692657DA574D7019A101C0084DA05A790C83FD335BAD973E4",
+      "id": "github_release/github.com/BurntSushi/ripgrep/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz",
+      "checksum": "5A145656D5067144001BFCE6648767FD3254599AA736F1FFDB7FB907760B8CA1",
       "algorithm": "sha256"
     },
     {
