@@ -11,8 +11,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ByteNess/aws-vault/v7.17.7/aws-vault-darwin-arm64",
-      "checksum": "BD9B5ABB790B1627D4A6FF5E1B5F8CE7CB56FA8FAEC1FFD99CF2682F798AC266",
+      "id": "github_release/github.com/ByteNess/aws-vault/v7.18.1/aws-vault-darwin-arm64",
+      "checksum": "3FFBED096A0CBFE13FCB192BDA101AB7FEAB409249573B3A2F0EE0F6D3AD8673",
       "algorithm": "sha256"
     },
     {
@@ -26,8 +26,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.1/syft_1.57.1_darwin_arm64.tar.gz",
-      "checksum": "E0A74A5D2688D1254B4E17B71F068A83215E3625F846265BF6614C7BA06F3A96",
+      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
+      "checksum": "38AFBCC03A9D9AFAC2D7572432FD2C435E051E03930582EA90F4710FFB515224",
       "algorithm": "sha256"
     },
     {
@@ -41,8 +41,8 @@
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.103.3/gh_2.103.3_macOS_arm64.zip",
-      "checksum": "D700207EAE9AE98FE2B89535C2C087C07823D4628C56364695A5A07EF311C062",
+      "id": "github_release/github.com/cli/cli/v2.105.0/gh_2.105.0_macOS_arm64.zip",
+      "checksum": "2A5D03103AE444927383B93D9FFD65579A26E2EB900CE1CF11F55258D5319DED",
       "algorithm": "sha256"
     },
     {
@@ -121,8 +121,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/zizmorcore/zizmor/v1.32.0/zizmor-aarch64-apple-darwin.tar.gz",
-      "checksum": "6EFED18C4539A663FD3C851A2BE9533FD8456C4E646D9416206DA059154A0D3C",
+      "id": "github_release/github.com/zizmorcore/zizmor/v1.33.1/zizmor-aarch64-apple-darwin.tar.gz",
+      "checksum": "68516D45723AAC36E9C87C47D56E8418009FCB919C6CEB44514D85B9D0C1C011",
       "algorithm": "sha256"
     },
     {
@@ -136,13 +136,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/get.helm.sh/helm-v4.3.1-darwin-arm64.tar.gz",
-      "checksum": "6B4E61C8CD27D99E5A801E63FF25DD5C70B36875C2CD659D3E9CE6B76FC23198",
+      "id": "http/get.helm.sh/helm-v4.3.2-darwin-arm64.tar.gz",
+      "checksum": "6F3421DE3A8CC2AC578C8CFB33B8EDDE290DDE2871BC1BAB12E24F2E5CAEAA90",
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.583.0/registry.yaml",
-      "checksum": "E2150058215825F29C823432094EDFE94B7B676BE6182BA054E912554CADC61560CD2E80C974E1EB7F6A9E9EB69A05144966AA906801B83DD219000736B59DC9",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.591.0/registry.yaml",
+      "checksum": "EE4B8A1E29B80C4511444DBCEB4AADB18D38FEFB3493720989F4436F1E0DFF20E4F23CBAEE55040AF417E169290A1622D43BC3F21567F9BF29BF9FCFC45E3385",
       "algorithm": "sha512"
     }
   ]
