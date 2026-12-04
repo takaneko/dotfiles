@@ -20,6 +20,9 @@ bash "$SKILL_DIR/adapters/<kind>.sh" fetch-diff <key...> "<OLD_REF>" "<NEW_REF>"
 # writes $OUT-meta.json  — {commits, files} (+ {ahead} on github) (input to the MEDIUM heuristics)
 ```
 
+**github is called by sourcing, not `bash`** — both verbs, same arguments and output:
+`source "$SKILL_DIR/adapters/github.sh"; github_adapter <verb> <owner>/<repo> …`
+
 `<key...>` is whatever the step-3 kind table recorded: `<owner>/<repo>` for github,
 `<host> <project_path>` for gitlab, `<workspace> <repo_slug>` for bitbucket.
 
@@ -48,15 +51,18 @@ later runs, with stale/invalid caches auto-removed before re-cloning.
 
 ## `gh` authentication inside adapters
 
-The adapters run as **child processes**, which inherit neither shell aliases nor functions. Where
-`gh` is authenticated through a 1Password shell plugin (an alias/function in
-`~/.config/op/plugins.sh`), that wrapper does not reach them. `adapters/github.sh` handles this
-itself — it falls back to `op plugin run -- gh` when `gh` cannot authenticate on its own — so
-nothing needs doing per-run.
+`adapters/github.sh` picks its `gh` in this order:
 
-But if you ever lift a `gh` call out of the adapter into a standalone script, it will hit the same
-wall. The `gh api` calls SKILL.md runs inline (source A in step 4a, the author cross-check in
-step 6) are fine: they execute in the top-level shell, where the wrapper is defined.
+1. A `gh` function is visible (the file was sourced into the 1Password-wrapped shell) → run from
+   `$SELF_DIR`.
+2. `GH_TOKEN` / `GITHUB_TOKEN`, or `gh auth status` succeeds → plain `gh`.
+3. `op` on PATH → `( cd "$SELF_DIR" && op plugin run -- gh … )`.
+
+Path 3, which `bash github.sh` takes, asks for a 1Password fingerprint on **every call**. Path 1
+reuses the session's authorization: 0 prompts. Both measured 2026-12-04.
+
+**Never `export -f gh`** to reach a child instead: every descendant process (npm lifecycle scripts
+included — macOS `/bin/sh` is bash) would inherit an authorized `gh`, and with it `gh auth token`.
 
 ## Tag-resolution traps
 

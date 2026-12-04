@@ -73,8 +73,10 @@ them is to report a clean result.
   exit 3 means "upstream API / network failure". A genuine rate limit or outage degrades partway
   through a run; this is uniform from call one. `adapters/github.sh` prints gh's/op's own stderr
   precisely so the two can be told apart — read it before classifying anything as MANUAL. Confirm
-  with a single `bash "$SKILL_DIR/adapters/github.sh" resolve-tag cli/cli 2.96.0`, and if it is
-  auth, `export GH_TOKEN="$(gh auth token)"` for the run.
+  with a single
+  `source "$SKILL_DIR/adapters/github.sh"; github_adapter resolve-tag cli/cli 2.96.0`.
+  If it is auth, report the op/gh stderr to the user — never extract the token (`gh auth token`,
+  `op read`, `GH_TOKEN=`).
 - **`gh api compare` 404s** (force-pushed or rewritten history upstream): classify as **MANUAL**
   with reason "upstream compare unavailable".
 - **GitHub rate limit** (403 with `x-ratelimit-remaining: 0`): stop processing, report the remaining

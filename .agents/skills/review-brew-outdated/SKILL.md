@@ -41,9 +41,8 @@ available by default.
 `gdate` (GNU coreutils, via brew) is preferred for the step-4 age computation but not required —
 `references/adapters.md` carries a BSD `date` fallback for machines without it.
 
-Adapters run as child processes and cannot see a 1Password `gh` shell-plugin wrapper;
-`adapters/github.sh` handles that itself, so nothing needs doing per-run. Details in
-`references/adapters.md`.
+Call the github adapter by sourcing it (`source …/github.sh; github_adapter <verb> …`), not with
+`bash`. Why: `references/adapters.md`.
 
 ## Steps
 
@@ -209,6 +208,7 @@ supply-chain-clean.
 
 ```bash
 bash "$SKILL_DIR/adapters/<kind>.sh" resolve-tag <key...> "<VERSION>"
+# github (fetch-diff too): source "$SKILL_DIR/adapters/github.sh"; github_adapter resolve-tag <owner/repo> "<VERSION>"
 # → {"name": "v1.2.3", "sha": "...", "date": "2026-04-15T..."}   or {} if nothing matched
 ```
 
