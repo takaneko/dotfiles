@@ -21,8 +21,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/grype/v0.119.0/grype_0.119.0_darwin_arm64.tar.gz",
-      "checksum": "500C9B2B6C089D21481815F57A553FABBD441EC7D1E79D95E3AAF40C3BFC7E36",
+      "id": "github_release/github.com/anchore/grype/v0.122.1/grype_0.122.1_darwin_arm64.tar.gz",
+      "checksum": "8BBB3C01695D1E954875CF9F7403C5D3CDB652CAF763867955FAD520E3CD6C00",
       "algorithm": "sha256"
     },
     {
