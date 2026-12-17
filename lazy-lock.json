@@ -1,6 +1,6 @@
 {
   "SQLUtilities": { "branch": "master", "commit": "566184530da81aa05ae4ac4ba6cf5034292a9b89" },
-  "ale": { "branch": "master", "commit": "422c0e8ef42e2315a5b58dc281fccc59b816c37a" },
+  "ale": { "branch": "master", "commit": "c24fae30534c18d5e062a2ab56306c633cba09d2" },
   "cmp-nvim-lsp": { "branch": "main", "commit": "cd4ee08a988deb47ac3726f418fb27fe1a95729d" },
   "copilot.vim": { "branch": "release", "commit": "a12fd5672110c8aa7e3c8419e28c96943ca179be" },
   "emmet-vim": { "branch": "master", "commit": "92ef2f74f4093edc99db5e9e4cf7e40116a85bd6" },
