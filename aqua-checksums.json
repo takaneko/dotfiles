@@ -31,8 +31,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.10/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "E419BF07533BDBF48795FC793601C834DD79DB57A8C49CE8E25CFE3A8639958D",
+      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "9E859AB62A9AD9A37AD8F33BB6982FD1529F1D6CD166355B77EB30FEC703A5E5",
       "algorithm": "sha256"
     },
     {
