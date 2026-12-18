@@ -31,14 +31,14 @@ This repo has no `.claude/rules/`; the table below is the general classification
 
 ### Does a symlink actually work?
 
-Measured 2026-08-28 (macOS 25.6.0, Claude Code 2.1.250).
+Measured 2026-08-28 (macOS 25.6.0, Claude Code 2.1.250). The discovery result and the `find` count below were re-run 2026-12-18, after `review-brew-outdated` moved out to a plugin.
 
 **Skill discovery works through a directory symlink — this is the one that matters.** Everything else here is about reaching file *contents*; discovery is whether the runtime enumerates `.claude/skills/` at all. A skill that is not discovered simply stops existing as a `/`-command, with no error. Verified directly rather than assumed:
 
 ```bash
 cd ~/dotfiles
 claude -p "Without using any tools, list the names of the project-level skills available to you that start with 'review-'. If there are none, reply exactly: NONE"
-# → review-brew-outdated, review-renovate-pr
+# → review-renovate-pr
 ```
 
 The only copies on disk are under `.agents/`, so the runtime followed the link. `claude -p` needs no interactive session, so the same check works in any repo — but **swap the `review-` prefix for whatever that repo's skills are actually called.** Left as-is it answers `NONE` in a repo whose skills are named otherwise, and that false negative reads exactly like a discovery failure. **Check contents AND discovery — passing the first proves nothing about the second.**
@@ -53,11 +53,11 @@ The only copies on disk are under `.agents/`, so the runtime followed the link. 
 | Claude Code Read tool | — | **follows** |
 | Claude Code Glob / Grep tools | **check per environment** | **check per environment** |
 
-The `find` trailing-slash asymmetry is the easy one to trip on, confirmed live in this repo: `find .claude/skills -name '*.md'` returns 0, `find .claude/skills/ -name '*.md'` returns 2. Nothing here depends on it today (checked `setup.sh`, `scripts/`, both `SKILL.md`, this file), but it is the only traversal that silently returns nothing. **So when a skill or script looks for files through a link, use a shell glob or pass the link as an argument — don't rely on pattern-based recursion.**
+The `find` trailing-slash asymmetry is the easy one to trip on, confirmed live in this repo: `find .claude/skills -name '*.md'` returns 0, `find .claude/skills/ -name '*.md'` returns 1. Nothing here depends on it today (checked `setup.sh`, `scripts/`, `SKILL.md`, this file), but it is the only traversal that silently returns nothing. **So when a skill or script looks for files through a link, use a shell glob or pass the link as an argument — don't rely on pattern-based recursion.**
 
 The Glob / Grep row says "check per environment" because it depends on the build: this one has no such tools (`ToolSearch select:Glob,Grep` returns nothing), so file lookup goes through `rg` / `find` and their rows are what actually apply.
 
-**Executable bits survive.** `adapters/*.sh` are mode `100755`; through the link they still read `-rwxr-xr-x` and both `bash …` and `test -x` pass.
+**Executable bits survive.** Measured on the `adapters/*.sh` of the former `review-brew-outdated` skill (since moved to a plugin): files of mode `100755` still read `-rwxr-xr-x` through the link, and both `bash …` and `test -x` pass.
 
 **git records a directory symlink as a mode `120000` blob** whose content is the relative path itself. Same relative path ⇒ same blob, so expected values can be fixed up front:
 
@@ -93,7 +93,7 @@ grep -n '\.claude/' ~/dotfiles/.gitignore_global
 1. Classify first; move only what the table calls shareable, one item at a time — never the whole directory.
 2. `git mv` the real files into `.agents/`, then **`rmdir` the old directory before `ln -s`**. `git mv` only moves tracked files, so a stray untracked file leaves the directory in place and the link lands *inside* it (`.claude/skills/skills`). **`git add` the new link afterwards** — otherwise it stays untracked while git records the old path as deleted, which commits a half-migration.
 3. For a `plans/` that does not exist yet, create it with a `.gitkeep` so git tracks the empty directory. Move any existing plan file out *before* linking — the plan describing this work lived in the directory being converted.
-4. Repoint every path that names something you moved. Two separate cases, and it is easy to fix only the first: a skill that documents **its own** directory, and the entry doc's prose references to the moved assets (here, the two sentences naming where each skill is defined).
+4. Repoint every path that names something you moved. Two separate cases, and it is easy to fix only the first: a skill that documents **its own** directory, and the entry doc's prose references to the moved assets (here, at migration time, the two sentences naming where each skill was defined).
 5. Make `AGENTS.md` the real file and `CLAUDE.md` the symlink; fix the heading and the opening line, which otherwise still name Claude Code on what is now the neutral entry point.
 6. **Verify discovery with the `claude -p` one-liner above**, and confirm `git check-ignore -v .claude/settings.local.json` still resolves.
 
@@ -216,4 +216,6 @@ The `/review-renovate-pr` skill (defined in `.agents/skills/review-renovate-pr/S
 
 ## Reviewing Homebrew updates
 
-Homebrew is not under Renovate's control (the `brew` manager is intentionally not enabled), so `brew outdated` accumulates between manual triages. The `/review-brew-outdated` skill (defined in `.agents/skills/review-brew-outdated/SKILL.md`) runs a CVE scan (`syft /opt/homebrew/Cellar | grype`) against installed formulae, enforces the same 10-day age gate, analyzes upstream GitHub diffs, and prints a paste-able `brew upgrade` command covering only the approved formulae. The skill never runs `brew upgrade` itself. Requires `syft` and `grype` (both installed via `aqua.yaml`).
+Homebrew is not under Renovate's control (the `brew` manager is intentionally not enabled), so `brew outdated` accumulates between manual triages. Triage it with `/supply-chain-guard:review-brew-outdated` from the takaneko-cc-plugins marketplace; the skill used to live in `.agents/skills/review-brew-outdated/` and moved to the plugin because nothing in it depends on this repo. It runs a CVE scan of installed formulae (a `syft` SBOM of the Cellar, scanned by `grype`), enforces the same 10-day age gate, analyzes upstream diffs, and prints a paste-able `brew upgrade` command covering only the approved formulae. It never runs `brew upgrade` itself.
+
+Two prerequisites still come from outside the plugin. `syft` and `grype` are installed via this repo's `aqua.yaml`, so don't drop them. `gh` authenticates by the session's working directory, so start the session in a directory that has a 1Password `gh` plugin config — this repo or `~/Dev/cc-plugins`. Reports are written to `~/.claude/supply-chain-guard/brew-review-<date>.md`.
