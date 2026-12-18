@@ -96,8 +96,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/neovim/neovim/v0.12.6/nvim-macos-arm64.tar.gz",
-      "checksum": "1DBD148222B051BA6C307C4D17A318ED083DF018A4F6A5A0CE46955FFC9AB87B",
+      "id": "github_release/github.com/neovim/neovim/v0.12.7/nvim-macos-arm64.tar.gz",
+      "checksum": "465D836C7A5BF950F026C4F2DEBC4764F5699A26E56F431DA098BCBBFEAB2C70",
       "algorithm": "sha256"
     },
     {
