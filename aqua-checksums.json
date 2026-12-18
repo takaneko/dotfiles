@@ -81,8 +81,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz",
-      "checksum": "56AFFDD8DE5527894DCA6DC3D7E0A99A873B0F004D7AABC30AE407D3F48B0A79",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz",
+      "checksum": "4EA9CE683EB2A3350FB87940161B0C2C15E5D98DFF3F410860401C9C9664C11A",
       "algorithm": "sha256"
     },
     {

@@ -34,7 +34,7 @@ packages:
   # nvim-treesitter main の :TSInstall が一部パーサ(terraform 等の dialect 系)で
   # 内部的に `tree-sitter build` を呼ぶため必須。
   - name: tree-sitter/tree-sitter@v0.27.2
-  - name: koalaman/shellcheck@v0.11.0
+  - name: koalaman/shellcheck@v0.12.0
   - name: astral-sh/uv@0.13.13
   - name: 1password/cli@v2.43.0
   - name: ByteNess/aws-vault@v7.19.3
