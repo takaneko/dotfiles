@@ -16,8 +16,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/LuaLS/lua-language-server/3.19.2/lua-language-server-3.19.2-darwin-arm64.tar.gz",
-      "checksum": "79149584320A23BD5FCD5BC31F47A1975ACD8A4560A0E89036BB1016FA61687F",
+      "id": "github_release/github.com/LuaLS/lua-language-server/3.19.4/lua-language-server-3.19.4-darwin-arm64.tar.gz",
+      "checksum": "989887857042EE424E0685F2C75CF0081E4E939A56FFCBAC4B4A393988066993",
       "algorithm": "sha256"
     },
     {
