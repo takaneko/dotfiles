@@ -210,6 +210,32 @@ Plugin updates in this repo do **not** come from `:Lazy update` → commit. They
 
 - `.github/workflows/renovate.yml` runs the Renovate action on a weekly cron. `minimumReleaseAge: "10 days"` is set globally (except for security alerts).
 
+## Protection of `main` and merging
+
+`main` is protected by the repository ruleset "main" (Settings → Rules → Rulesets). `.github/rulesets/main.json` is the definition it is imported from; GitHub does not read the file, so change the setting and the file together.
+
+- Direct pushes, force pushes and deletion are refused for everyone, the admin included. Every change, plan-only commits too, goes through a branch and a PR. The admin can bypass the ruleset only when merging a PR.
+- A merge needs an approval from a code owner. A new push dismisses earlier approvals, and the latest push must be approved by someone other than the person who pushed it. The code-owner rule depends on `.github/CODEOWNERS` (`* @takaneko`): without it, an approval from anyone with write access is enough.
+- A second ruleset, "require-signed-commits", covers every branch and has no bypass. GitHub cannot sign the commits of a rebase merge, so merge with `--merge`.
+- No CI runs on PRs, so reading the diff is the only check before a merge.
+
+**Our own PRs** (every commit made in this checkout) cannot be approved by their author, so they merge through the admin bypass. The bypass skips the approval rule, so check what is being merged first. Create and merge PRs only after the user confirms.
+
+1. `git fetch origin`, then `git log --oneline origin/main..HEAD` lists only commits made here. If the branch was ever pulled from the remote, this proves nothing; rely on step 3.
+2. `gh pr view <n> --json headRefOid -q .headRefOid` equals `git rev-parse HEAD`. Note the SHA.
+3. Read the whole `gh pr diff <n>`.
+4. `gh pr merge <n> --merge --admin --match-head-commit <sha>`. If something was pushed after step 2, the SHA no longer matches and the merge is refused; start again.
+5. `git switch main && git pull --ff-only`. The home directory symlinks into this working tree, so whatever is checked out here is the live config.
+
+**Renovate PRs** are approved by the user, then merged without `--admin`.
+
+- The agent never approves (`gh pr review --approve`): it runs as the only code owner, so its approval would satisfy the rule without the owner having looked. The user approves on GitHub or with `! gh pr review --approve <n>`.
+- Before merging, check that `gh pr view <n> --json reviewDecision -q .reviewDecision` prints `APPROVED`. Do not count on `gh pr merge` to refuse an unapproved PR, because the agent's credentials can bypass the ruleset. Then `gh pr merge <n> --merge --match-head-commit <reviewed head>`, where the reviewed head is the "PR head" row in the `/review-renovate-pr` comment, not whatever the head is now.
+- A review covers one head only. When Renovate has pushed since (a rebase can also move the PR to a newer version), delete the old review comment and run `/review-renovate-pr <n>` again before anyone approves; the skill skips a PR that still has its comment.
+- Do not push to a Renovate branch, and do not merge `main` into one. The latest push would then be the user's own, and the user's approval would no longer count. When a PR conflicts, run the Renovate workflow (`gh workflow run renovate.yml --ref main`, or the Actions tab) so that Renovate rebases it, then review and approve it again. If a branch had to be fixed by hand, read the whole diff and merge it with `--admin` as in steps 2–5.
+
+Do not change `.github/CODEOWNERS` or the rulesets without the user's instruction, and do not suggest loosening them when a merge is blocked.
+
 ## Reviewing Renovate PRs
 
 The `/review-renovate-pr` skill (defined in `.agents/skills/review-renovate-pr/SKILL.md`) handles triage of open Renovate PRs of three kinds — `lazy-lock.json` plugin digest bumps, `aqua.yaml` CLI tool tag bumps, and the `aquaproj/aqua-registry` `registries[].ref` bump. It enforces the 10-day age gate, scans for supply-chain red flags — the commit range for lazy, the old→new tag for aqua, and for a registry bump a git-**trees** blob-SHA comparison of only our installed packages' `pkgs/<pkg>/pkg.yaml` **and** `pkgs/<pkg>/registry.yaml` (the compare API truncates at 300 files, so it's the wrong tool there) looking for download URL/host/asset/verification changes — flags aqua/registry PRs that lack the regenerated `aqua-checksums.json`, and posts a review comment per PR. Both registry files must be compared: `pkg.yaml` holds only the version alias, so `registry.yaml` is the one that actually carries the download metadata a redirect would alter. Preset/action bumps (`aqua-renovate-config` in `renovate.json5`, `.github/workflows/*`) remain out of scope and skipped. Use it instead of reviewing Renovate PRs by hand. It must be run from `~/dotfiles` because it reads `renovate-lazy.json` via a relative path.
