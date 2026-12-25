@@ -2,10 +2,9 @@
 -- master 系の configs.setup{} は廃止。パーサーは install() で、機能は
 -- vim.treesitter.start() + foldexpr / indentexpr の組み合わせで個別に有効化する。
 
--- gowork は upstream の omertuc/tree-sitter-go-work が default branch を
--- master→main にリネームしており、archive 済み nvim-treesitter の install
--- ロジック(rename先を `<repo>-master` に hardcode)と噛み合わずインストール
--- 不能。go.work ファイル編集時に困ったら再考。
+-- gowork は、以前の nvim-treesitter でインストールに失敗したため外してある。
+-- 今の main は revision を指定して取得するので入る（2026-12-25 に確認）。
+-- go.work を編集していて必要になったら足す。
 local ensure_installed = {
   "typescript", "tsx",
   "go", "gomod",
