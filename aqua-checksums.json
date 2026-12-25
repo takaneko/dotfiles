@@ -41,8 +41,8 @@
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_macOS_arm64.zip",
-      "checksum": "629E8B6EA3D0E915091E65EF6477515C839885EBA7C188383DC8773702C746D1",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_macOS_arm64.zip",
+      "checksum": "91E143FC21DF77EC3130B7E68711F71075DD6AAE330296F25FC8819A2F574FBE",
       "algorithm": "sha256"
     },
     {
