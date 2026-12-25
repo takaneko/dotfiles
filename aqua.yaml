@@ -27,7 +27,7 @@ packages:
   - name: LuaLS/lua-language-server@3.19.4
   - name: mutagen-io/mutagen@v0.18.1
   - name: denisidoro/navi@v2.23.0 # v2.24.0+ dropped darwin prebuilt binaries
-  - name: neovim/neovim@v0.12.7
+  - name: neovim/neovim@v0.13.0
   - name: google/osv-scanner@v2.7.1
   - name: suzuki-shunsuke/pinact@v5.0.2
   - name: BurntSushi/ripgrep@16.0.0
