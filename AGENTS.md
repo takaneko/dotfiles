@@ -80,7 +80,9 @@ Plus, repo-local: `.gitignore:2` is `/.claude/skill-retros/` (**leading `/` anch
 
 All of these cover items classified as staying in `.claude/`, so they are unaffected — **and that is exactly why none of them may move.** Moving one silently un-ignores a local settings file.
 
-**`.agents/` has no exclusions at all.** Everything under it is tracked, which is right for the assets moved so far. But if you later put local settings or skill output under `.agents/`, decide whether it needs an exclusion *before* adding it.
+**Plan files are not committed.** This repo is public, and plans tend to pick up details that should not be, so `.gitignore` excludes `/.agents/plans/plan-*.md`. Only `.gitkeep` is tracked there. A plan therefore exists only in this checkout: `git status` does not show it, `git clean -x` deletes it, and `rg` skips it unless given `--no-ignore` or the file itself. Do not force-add one with `git add -f`.
+
+**Nothing else under `.agents/` is excluded.** If you later put local settings or skill output there, decide whether it needs an exclusion *before* adding it.
 
 Line numbers drift; re-derive them per machine:
 
@@ -215,7 +217,7 @@ Plugin updates in this repo do **not** come from `:Lazy update` → commit. They
 
 `main` is protected by the repository ruleset "main" (Settings → Rules → Rulesets). `.github/rulesets/main.json` is the definition it is imported from; GitHub does not read the file, so change the setting and the file together.
 
-- Direct pushes, force pushes and deletion are refused for everyone, the admin included. Every change, plan-only commits too, goes through a branch and a PR. The admin can bypass the ruleset only when merging a PR.
+- Direct pushes, force pushes and deletion are refused for everyone, the admin included. Every change goes through a branch and a PR. The admin can bypass the ruleset only when merging a PR.
 - A merge needs an approval from a code owner. A new push dismisses earlier approvals, and the latest push must be approved by someone other than the person who pushed it. The code-owner rule depends on `.github/CODEOWNERS` (`* @takaneko`): without it, an approval from anyone with write access is enough.
 - A second ruleset, "require-signed-commits", covers every branch and has no bypass. GitHub cannot sign the commits of a rebase merge, so merge with `--merge`.
 - No CI runs on PRs, so reading the diff is the only check before a merge.
