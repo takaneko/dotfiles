@@ -1,0 +1,4 @@
+# The "main" ruleset requires a code-owner approval to merge a PR.
+# Without this file (or with a narrower pattern) that rule stops applying, and an
+# approval from anyone with write access, bots included, is enough to merge.
+* @takaneko
