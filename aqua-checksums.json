@@ -11,13 +11,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ByteNess/aws-vault/v7.19.3/aws-vault-darwin-arm64",
-      "checksum": "2A268EEF7860729DBBB30CE2E664A9CB828C730F4489C06276FC003EE3FEA7B8",
+      "id": "github_release/github.com/ByteNess/aws-vault/v7.19.5/aws-vault-darwin-arm64",
+      "checksum": "B7A37445E9457CD573C1A5FC1FFD01B3180D1AEB0DF928A022F7B986BDE5D25F",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/LuaLS/lua-language-server/3.19.2/lua-language-server-3.19.2-darwin-arm64.tar.gz",
-      "checksum": "79149584320A23BD5FCD5BC31F47A1975ACD8A4560A0E89036BB1016FA61687F",
+      "id": "github_release/github.com/LuaLS/lua-language-server/3.19.4/lua-language-server-3.19.4-darwin-arm64.tar.gz",
+      "checksum": "989887857042EE424E0685F2C75CF0081E4E939A56FFCBAC4B4A393988066993",
       "algorithm": "sha256"
     },
     {
@@ -31,8 +31,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.13/uv-aarch64-apple-darwin.tar.gz",
-      "checksum": "9E859AB62A9AD9A37AD8F33BB6982FD1529F1D6CD166355B77EB30FEC703A5E5",
+      "id": "github_release/github.com/astral-sh/uv/0.13.15/uv-aarch64-apple-darwin.tar.gz",
+      "checksum": "FD5DE59C5E2BB987EE79ECFC4176973A0AD0BEFA8A8833E2DBF09A17678A6C21",
       "algorithm": "sha256"
     },
     {
@@ -41,8 +41,8 @@
       "algorithm": "sha512"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.106.1/gh_2.106.1_macOS_arm64.zip",
-      "checksum": "629E8B6EA3D0E915091E65EF6477515C839885EBA7C188383DC8773702C746D1",
+      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_macOS_arm64.zip",
+      "checksum": "91E143FC21DF77EC3130B7E68711F71075DD6AAE330296F25FC8819A2F574FBE",
       "algorithm": "sha256"
     },
     {
@@ -56,8 +56,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/golangci/golangci-lint/v2.15.0/golangci-lint-2.15.0-darwin-arm64.tar.gz",
-      "checksum": "D1E409481A8CA846C4BC97E781EB5CB1BD5C23353A0B3977A1CBDA1B1B6447D5",
+      "id": "github_release/github.com/golangci/golangci-lint/v2.16.0/golangci-lint-2.16.0-darwin-arm64.tar.gz",
+      "checksum": "8F3104E0D219EAB74E020263CC3B7A19F5B8868BBF4778CCCE2EAAA86BFE5BCF",
       "algorithm": "sha256"
     },
     {
@@ -116,8 +116,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/tree-sitter/tree-sitter/v0.27.2/tree-sitter-macos-arm64.gz",
-      "checksum": "5A08B66E5713B0C69691611250B2191D07139647A3C6E39BA85954284B634D2D",
+      "id": "github_release/github.com/tree-sitter/tree-sitter/v0.27.3/tree-sitter-macos-arm64.gz",
+      "checksum": "81BF1414C73C7256CF30BF4C82A9F962B1AEE49FA610FF540C5459D02FFFBA28",
       "algorithm": "sha256"
     },
     {
@@ -131,8 +131,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/dl.k8s.io/v1.37.3/bin/darwin/arm64/kubectl",
-      "checksum": "7AC1234E7731E902E5AB2153E2ED29BBE7ABDDD7B0BE5FFD94AFB7DF47DA8F27",
+      "id": "http/dl.k8s.io/v1.37.4/bin/darwin/arm64/kubectl",
+      "checksum": "8D1FA50CC2F7D4BCE004A0FD91C3E4D25CB4F8AF4BA72C0CA2F6087C594B4E70",
       "algorithm": "sha256"
     },
     {
@@ -141,8 +141,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.596.0/registry.yaml",
-      "checksum": "5236DC45575B4EA170C7799E7456BE5A10273824DE0E9C14A341252A3B0A6DDEDF00184A44C4BE445955E47EB33DF48B84D33052B2270AFE73E2E856A4F0E435",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.604.1/registry.yaml",
+      "checksum": "3A94992F8222506E2D217A1DEFA9DD95D7F20569E831D4FB4AAAD7A05532CC424794D48010B4B48237F7C0BF8BAF81A6DC8D15FFD741D234056A91B22DA3F397",
       "algorithm": "sha512"
     }
   ]
