@@ -144,7 +144,7 @@ Step 2 is **mandatory for manual edits**: CI only regenerates `aqua-checksums.js
 
 ### aqua updates via Renovate
 
-`renovate.json5` extends `github>aquaproj/aqua-renovate-config#2.9.0`, which configures:
+`renovate.json5` extends the `github>aquaproj/aqua-renovate-config` preset (version pinned there), which configures:
 - The built-in `aqua` manager: opens a per-package PR when a new tag is released for any entry in `aqua.yaml`.
 - Updates for the `registries: ref:` (aqua-registry version).
 - Updates for `aqua-installer` and the `aquaproj/aqua-renovate-config` preset itself.
