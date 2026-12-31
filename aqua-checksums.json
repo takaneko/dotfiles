@@ -26,8 +26,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/anchore/syft/v1.57.2/syft_1.57.2_darwin_arm64.tar.gz",
-      "checksum": "38AFBCC03A9D9AFAC2D7572432FD2C435E051E03930582EA90F4710FFB515224",
+      "id": "github_release/github.com/anchore/syft/v1.58.0/syft_1.58.0_darwin_arm64.tar.gz",
+      "checksum": "24818BE31C9473AD791E80802412E0942DA8A2747FACB53432B0C3053A699053",
       "algorithm": "sha256"
     },
     {
