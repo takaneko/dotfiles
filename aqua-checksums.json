@@ -61,8 +61,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/google/osv-scanner/v2.7.1/osv-scanner_darwin_arm64",
-      "checksum": "B22C02877A811C8F78956E8643EFA554932B7378F590D13F8E97D4E9448A29F3",
+      "id": "github_release/github.com/google/osv-scanner/v2.8.0/osv-scanner_darwin_arm64",
+      "checksum": "43DAE2CFD45E3CCDDEEF50218A098A89B35E6F72AAD500B94095CEA58FAD3EE8",
       "algorithm": "sha256"
     },
     {
