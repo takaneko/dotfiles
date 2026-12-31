@@ -11,8 +11,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/ByteNess/aws-vault/v7.19.5/aws-vault-darwin-arm64",
-      "checksum": "B7A37445E9457CD573C1A5FC1FFD01B3180D1AEB0DF928A022F7B986BDE5D25F",
+      "id": "github_release/github.com/ByteNess/aws-vault/v7.19.7/aws-vault-darwin-arm64",
+      "checksum": "BFDFCAB7794FBA0494388048DC15A8CFDA58BD9C4E5683814C0E865C8E64A605",
       "algorithm": "sha256"
     },
     {
