@@ -39,5 +39,5 @@ packages:
   - name: 1password/cli@v2.44.0
   - name: ByteNess/aws-vault@v7.19.5
   - name: zizmorcore/zizmor@v1.33.1
-  - name: anchore/syft@v1.57.2
+  - name: anchore/syft@v1.58.0
   - name: anchore/grype@v0.122.1
