@@ -19,7 +19,7 @@
   "telescope-fzf-native.nvim": { "branch": "main", "commit": "b25b749b9db64d375d782094e2b9dce53ad53a40" },
   "telescope.nvim": { "branch": "master", "commit": "5255aa27c422de944791318024167ad5d40aad20" },
   "tokyonight.nvim": { "branch": "main", "commit": "d22bc9dfa46761758f9e6a92cec6b490a78f49f8" },
-  "vim-airline": { "branch": "master", "commit": "059052c8ed4252e90398271c831a9aafd35a84c9" },
+  "vim-airline": { "branch": "master", "commit": "604c57ef41aa0a8285afa02eb53f778182e5a210" },
   "vim-airline-themes": { "branch": "master", "commit": "77aab8c6cf7179ddb8a05741da7e358a86b2c3ab" },
   "vim-delve": { "branch": "master", "commit": "41d6ad294fb6dd5090f5f938318fc4ed73b6e1ea" },
   "vim-easy-align": { "branch": "master", "commit": "9815a55dbcd817784458df7a18acacc6f82b1241" },
